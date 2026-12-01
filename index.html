@@ -23,20 +23,19 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Driverbatamtour", "description": "Sewa mobil dan driver profesional di Batam, 24 jam. Antar jemput bandara dan pelabuhan, wisata Batam, dan kuliner. Harga mulai Rp 800.000 per hari.", "inLanguage": "id", "image": "https://driverbatamtour.github.io/project/foto/hero.webp", "telephone": ["+62 813-6759-556"], "priceRange": "Rp 800.000 - Rp 2.300.000 per hari", "openingHours": "Mo-Su 00:00-23:59", "areaServed": {"@type": "City", "name": "Batam"}, "address": {"@type": "PostalAddress", "addressLocality": "Batam", "addressRegion": "Kepulauan Riau", "addressCountry": "ID"}, "sameAs": ["https://www.tiktok.com/@driverbatamtour"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Berapa harga sewa mobil dan driver di Batam?", "acceptedAnswer": {"@type": "Answer", "text": "Mulai dari Rp 800.000 per hari untuk New Agya dan New Avanza, sudah termasuk driver. Harga naik sesuai jenis mobil, sampai Rp 2.300.000 per hari untuk New Fortuner."}}, {"@type": "Question", "name": "Apakah bisa jemput di bandara atau pelabuhan?", "acceptedAnswer": {"@type": "Answer", "text": "Bisa. Kami jemput di bandara atau pelabuhan, termasuk tamu yang datang dari Singapura atau Malaysia lewat feri."}}, {"@type": "Question", "name": "Apakah tersedia 24 jam?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, kami beroperasi 24 jam. Hubungi kami lewat WhatsApp untuk mengatur jadwal."}}, {"@type": "Question", "name": "Bagaimana cara booking dan bayar?", "acceptedAnswer": {"@type": "Answer", "text": "Isi form pemesanan di halaman ini atau chat WhatsApp. Kami konfirmasi jadwal dan harga, lalu pembayaran lewat transfer bank."}}]}</script>
 <style>
-/* Layout: one scrolling page. Glass cards float over soft white and yellow fields.
-   Tokens: white ground, warm yellow accent, near-black ink, sea teal for map links. */
 :root {
-  --bg: #fffdf5;
-  --ink: #1b1b1b;
-  --muted: #5d5a4f;
+  --bg: #fffdf6;
+  --ink: #17181c;
+  --muted: #5b5a52;
+  --line: #efe6c4;
   --yellow: #ffc20e;
-  --yellow-deep: #e0a200;
-  --yellow-soft: #fff1b8;
+  --yellow-deep: #d99a00;
+  --yellow-soft: #fff3c2;
   --sea: #0f7c8a;
-  --glass: rgba(255, 255, 255, 0.55);
-  --glass-edge: rgba(255, 255, 255, 0.85);
-  --shadow: 0 12px 40px rgba(170, 120, 0, 0.14);
   --wa: #1fa855;
+  --card: #ffffff;
+  --glass: rgba(255, 255, 255, 0.7);
+  --shadow: 0 14px 40px rgba(120, 80, 0, 0.12);
   --font-display: "Poppins", "Segoe UI", system-ui, sans-serif;
   --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
@@ -49,29 +48,9 @@ body {
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
-  min-height: 100%;
   overflow-x: hidden;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  position: relative;
-}
-body::before, body::after {
-  content: "";
-  position: fixed;
-  z-index: -1;
-  border-radius: 50%;
-  filter: blur(60px);
-  pointer-events: none;
-}
-body::before {
-  width: 520px; height: 520px; top: -160px; right: -140px;
-  background: radial-gradient(circle, #ffd84d 0%, rgba(255, 216, 77, 0) 70%);
-  opacity: 0.6;
-}
-body::after {
-  width: 460px; height: 460px; bottom: -120px; left: -140px;
-  background: radial-gradient(circle, #bfe9ee 0%, rgba(191, 233, 238, 0) 70%);
-  opacity: 0.5;
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
@@ -79,142 +58,153 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; text-wrap: bala
 p { margin: 0; }
 :focus-visible { outline: 3px solid var(--yellow-deep); outline-offset: 3px; border-radius: 12px; }
 
-.wrap { max-width: 1040px; margin: 0 auto; padding-block: 24px 56px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 0 48px; }
 
-.glass {
-  background: var(--glass);
-  border: 1px solid var(--glass-edge);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  box-shadow: var(--shadow);
-  border-radius: 24px;
-}
-
-/* Nav */
+/* Header */
 .nav {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 10px 14px 10px 10px; position: sticky; top: env(safe-area-inset-top, 0px);
-  z-index: 5; margin-bottom: 28px; border-radius: 999px;
+  padding: 14px 0; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+  background: var(--bg);
 }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
-.brand img { width: 44px; height: 44px; object-fit: cover; object-position: 50% 45%; border-radius: 12px; }
-.brand .name { font-family: var(--font-display); font-weight: 700; font-size: 1rem; white-space: nowrap; }
-.nav-right { display: flex; align-items: center; gap: 6px; }
-.nav-links { display: flex; gap: 2px; flex-wrap: wrap; justify-content: flex-end; }
-.nav-links a { text-decoration: none; font-size: 0.875rem; font-weight: 500; padding: 8px 10px; border-radius: 999px; }
-.nav-links a:hover { background: rgba(255, 194, 14, 0.25); }
-.lang {
-  display: inline-flex; background: #fff; border-radius: 999px; padding: 3px; border: 1px solid var(--yellow-soft);
-}
+.brand img { width: 42px; height: 42px; object-fit: cover; object-position: 50% 45%; border-radius: 12px; }
+.brand .name { font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; white-space: nowrap; }
+.nav-right { display: flex; align-items: center; gap: 8px; }
+.nav-links { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.nav-links a { text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 8px 10px; border-radius: 999px; }
+.nav-links a:hover { background: var(--yellow-soft); }
+.lang { display: inline-flex; background: #fff; border-radius: 999px; padding: 3px; border: 1px solid var(--line); }
 .lang a {
   font-size: 0.8rem; font-weight: 700; text-decoration: none; padding: 6px 10px; border-radius: 999px;
   color: var(--muted); min-height: 32px; display: inline-flex; align-items: center;
 }
 .lang a[aria-current="page"] { background: var(--yellow); color: var(--ink); }
 
-/* Hero */
+/* Hero: full-bleed photo with glass price chip */
 .hero {
-  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: center;
-  padding: 40px 36px; border-radius: 32px;
+  position: relative; border-radius: 32px; overflow: hidden; min-height: 540px;
+  display: flex; align-items: flex-end; color: #fff;
+  background: #1b1b1b;
 }
+.hero > img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%;
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10, 10, 12, 0.15) 0%, rgba(10, 10, 12, 0.35) 40%, rgba(10, 10, 12, 0.82) 100%);
+}
+.hero-inner { position: relative; z-index: 1; padding: 40px 36px; max-width: 720px; }
 .eyebrow {
-  display: inline-block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
   background: var(--yellow); color: var(--ink); padding: 6px 12px; border-radius: 999px; margin-bottom: 16px;
 }
-.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -0.02em; }
-.hero h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--yellow) 62%); }
-.lead { margin-top: 16px; color: var(--muted); font-size: 1.05rem; max-width: 46ch; }
+.hero h1 { font-size: clamp(2rem, 5.2vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+.hero h1 em { font-style: normal; color: var(--yellow); }
+.lead { margin-top: 16px; font-size: 1.05rem; max-width: 50ch; color: rgba(255, 255, 255, 0.9); }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  padding: 14px 20px; border-radius: 16px; font-weight: 600; font-size: 0.95rem;
+  padding: 14px 22px; border-radius: 999px; font-weight: 700; font-size: 0.95rem;
   text-decoration: none; border: 0; cursor: pointer; font-family: inherit; min-height: 48px;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.15s ease;
 }
 .btn:hover { transform: translateY(-2px); }
-.btn-wa { background: var(--wa); color: #fff; box-shadow: 0 10px 24px rgba(31, 168, 85, 0.3); }
-.btn-wa small { font-weight: 500; opacity: 0.9; font-variant-numeric: tabular-nums; }
-.hero-visual { position: relative; }
-.hero-visual .glass { padding: 12px; border-radius: 28px; }
-.hero-visual img { border-radius: 20px; width: 100%; height: auto; }
-.badge {
-  position: absolute; left: -12px; bottom: 18px; padding: 10px 14px; border-radius: 16px;
-  font-size: 0.85rem; font-weight: 600; background: #fff; box-shadow: var(--shadow);
+.btn-wa { background: var(--wa); color: #fff; }
+.btn-wa small { font-weight: 500; opacity: 0.92; font-variant-numeric: tabular-nums; }
+.btn-yellow { background: var(--yellow); color: var(--ink); }
+.price-chip {
+  position: absolute; z-index: 1; right: 24px; top: 24px; padding: 12px 16px; border-radius: 18px;
+  background: rgba(255, 255, 255, 0.22); border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+  color: #fff; font-size: 0.85rem; font-weight: 500;
 }
-.badge b { color: var(--yellow-deep); }
-
-/* Photos sit in a fixed-ratio frame with a soft yellow ground */
-.photo {
-  position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 3;
-  background: linear-gradient(135deg, #ffe680 0%, #ffc20e 60%, #ffb000 100%);
-}
-.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.photo.tall { aspect-ratio: 4 / 5; }
-.photo.tall img { object-position: center 30%; }
+.price-chip b { display: block; font-family: var(--font-display); font-size: 1.25rem; color: var(--yellow); }
 
 /* Sections */
-section { margin-top: 56px; }
-.section-head { margin-bottom: 22px; }
-.section-head h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 700; }
-.section-head p { color: var(--muted); margin-top: 6px; }
+section { margin-top: 64px; }
+.section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+.section-head h2 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); font-weight: 700; }
+.section-head p { color: var(--muted); margin-top: 6px; max-width: 56ch; }
+.eyebrow-dark {
+  display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--yellow-deep); margin-bottom: 6px;
+}
 
-.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+/* Cards */
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow);
+}
+
+/* Experiences */
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
 .feature { padding: 24px; }
 .icon {
-  width: 48px; height: 48px; border-radius: 16px; background: var(--yellow-soft);
-  display: grid; place-items: center; margin-bottom: 14px; color: var(--yellow-deep); font-weight: 800; font-family: var(--font-display);
+  width: 46px; height: 46px; border-radius: 14px; background: var(--yellow); color: var(--ink);
+  display: grid; place-items: center; margin-bottom: 14px; font-weight: 800; font-family: var(--font-display);
 }
 .feature h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
 .feature p { color: var(--muted); font-size: 0.93rem; }
 
 /* Fleet */
-.fleet-photo { padding: 12px; border-radius: 28px; margin-bottom: 16px; }
-.fleet-photo img { border-radius: 20px; width: 100%; height: auto; }
-.fleet { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+.fleet-banner { position: relative; border-radius: 28px; overflow: hidden; margin-bottom: 18px; aspect-ratio: 21 / 8; }
+.fleet-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.fleet { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
 .car { padding: 18px; display: flex; flex-direction: column; gap: 4px; }
 .car h3 { font-size: 1rem; font-weight: 700; }
 .car p { color: var(--muted); font-size: 0.88rem; }
+.car-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
 .seat {
-  align-self: flex-start; margin-top: 8px; font-size: 0.78rem; font-weight: 600;
-  background: var(--yellow-soft); padding: 4px 10px; border-radius: 999px; font-variant-numeric: tabular-nums;
+  font-size: 0.78rem; font-weight: 600; background: var(--yellow-soft); padding: 4px 10px; border-radius: 999px;
+  font-variant-numeric: tabular-nums;
 }
+.car-price { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.car-price small { font-family: var(--font-body); font-size: 0.75rem; font-weight: 500; color: var(--muted); }
 
 /* Destinations and food */
-.dest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.dest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
 .dest { padding: 12px 12px 18px; display: flex; flex-direction: column; gap: 12px; }
 .dest-body { padding: 0 8px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-.dest:not(:has(.photo)) { padding: 18px 20px; }
+.dest:not(:has(.photo)) { padding: 20px 22px; }
 .dest:not(:has(.photo)) .dest-body { padding: 0; }
+.photo { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--yellow-soft); }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .dest h3 { font-size: 1.1rem; font-weight: 700; }
 .dest p { color: var(--muted); font-size: 0.93rem; }
 .tag {
-  align-self: flex-start; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em;
+  align-self: flex-start; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.03em;
   background: var(--yellow-soft); color: var(--ink); padding: 4px 10px; border-radius: 999px;
 }
-.map-link { margin-top: auto; font-weight: 600; font-size: 0.9rem; color: var(--sea); text-decoration: none; padding-top: 8px; }
+.map-link { margin-top: auto; font-weight: 700; font-size: 0.9rem; color: var(--sea); text-decoration: none; padding-top: 8px; }
 .map-link:hover { text-decoration: underline; }
-.sub-head { margin: 34px 0 14px; font-size: 1.1rem; font-weight: 700; color: var(--muted); }
 
-/* Itinerary */
-.paket { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.day { padding: 24px; }
-.day h3 { font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-.day .pin {
-  display: inline-grid; place-items: center; min-width: 34px; height: 34px; border-radius: 50%;
-  background: var(--ink); color: var(--yellow); font-weight: 700; font-family: var(--font-display); font-size: 0.9rem;
+/* Featured itinerary (dark card) */
+.featured {
+  display: grid; grid-template-columns: 1fr 1.2fr; gap: 0; overflow: hidden; border-radius: 28px;
+  background: var(--ink); color: #fff;
 }
-.day ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; color: var(--muted); font-size: 0.93rem; }
-.day li::before { content: "✓"; color: var(--yellow-deep); font-weight: 800; margin-right: 8px; }
+.featured-img { position: relative; min-height: 320px; }
+.featured-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.featured-body { padding: 32px; }
+.featured-body h3 { font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 700; color: #fff; }
+.featured-body .sub { color: rgba(255, 255, 255, 0.72); margin-top: 6px; }
+.days { display: grid; gap: 16px; margin-top: 22px; }
+.day h4 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 10px; margin-bottom: 8px; color: var(--yellow); }
+.day .pin {
+  display: inline-grid; place-items: center; min-width: 30px; height: 30px; border-radius: 50%;
+  background: var(--yellow); color: var(--ink); font-weight: 800; font-size: 0.85rem;
+}
+.day ul { list-style: none; margin: 0; padding: 0 0 0 40px; display: grid; gap: 4px; color: rgba(255, 255, 255, 0.85); font-size: 0.92rem; }
+.day li::before { content: "✓"; color: var(--yellow); font-weight: 800; margin-right: 8px; }
 
-/* Urban */
+/* Urban chips */
 .urban { display: flex; flex-wrap: wrap; gap: 10px; }
 .chip {
   font-weight: 600; font-size: 0.92rem; padding: 10px 16px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.75); border: 1px solid var(--yellow-soft);
+  background: #fff; border: 1px solid var(--line);
 }
 
 /* Map */
-.map-wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: center; padding: 22px; border-radius: 28px; }
+.map-wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; align-items: center; padding: 22px; }
 .map-wrap svg { width: 100%; height: auto; display: block; }
 .legend { display: grid; gap: 10px; list-style: none; padding: 0; margin: 0; }
 .legend li { display: flex; align-items: flex-start; gap: 10px; color: var(--muted); font-size: 0.92rem; }
@@ -224,97 +214,102 @@ section { margin-top: 56px; }
 
 /* Gallery */
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.gallery .photo { aspect-ratio: 4 / 5; }
+.gallery .photo img { object-position: center 30%; }
+
+/* Prices */
+.price-card { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 32px; align-items: center; }
+.price-card h3 { font-size: 1.3rem; font-weight: 700; }
+.price-card ul { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; color: var(--muted); font-size: 0.95rem; }
+.price-card li::before { content: "✓"; color: var(--yellow-deep); font-weight: 800; margin-right: 8px; }
+.prices { display: grid; gap: 10px; }
+.price-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  background: var(--bg); border-radius: 16px; padding: 14px 18px; border: 1px solid var(--line);
+}
+.price-row .cur { font-weight: 600; color: var(--muted); font-size: 0.9rem; }
+.price-row .amt { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.price-note { margin-top: 8px; font-size: 0.82rem; color: var(--muted); }
 
 /* FAQ */
 .faq { display: grid; gap: 12px; }
 .faq-item { padding: 18px 22px; }
-.faq-item summary { cursor: pointer; font-weight: 600; font-family: var(--font-display); list-style-position: outside; }
+.faq-item summary { cursor: pointer; font-weight: 600; font-family: var(--font-display); }
 .faq-item p { color: var(--muted); margin-top: 10px; font-size: 0.95rem; }
-
-/* Pricing */
-.price-card { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 32px; border-radius: 28px; align-items: center; }
-.price-card h3 { font-size: 1.3rem; font-weight: 700; }
-.price-card ul { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; color: var(--muted); font-size: 0.95rem; }
-.price-card li::before { content: "✓"; color: var(--yellow-deep); font-weight: 800; margin-right: 8px; }
-.prices { display: grid; gap: 12px; }
-.price-row {
-  display: flex; justify-content: space-between; align-items: center; gap: 12px;
-  background: #fff; border-radius: 18px; padding: 16px 18px; border: 1px solid rgba(255, 194, 14, 0.35);
-}
-.price-row .cur { font-weight: 600; color: var(--muted); font-size: 0.9rem; }
-.price-row .amt { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.price-note { margin-top: 10px; font-size: 0.82rem; color: var(--muted); }
 
 /* Booking form */
 .form-card { padding: 28px; display: grid; gap: 18px; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .field.full { grid-column: 1 / -1; }
-.field label, .field legend { font-size: 0.85rem; font-weight: 600; }
+.field label { font-size: 0.85rem; font-weight: 600; }
 .field input, .field select, .field textarea {
   font: inherit; font-size: 0.95rem; width: 100%; min-height: 46px; padding: 12px 14px;
-  border-radius: 14px; border: 1px solid var(--yellow-soft); background: #fff; color: var(--ink);
+  border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
 }
 .field textarea { min-height: 90px; resize: vertical; }
-.field fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
-.radio-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-.radio-row label {
-  display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 14px;
-  background: #fff; border: 1px solid var(--yellow-soft); font-weight: 500; cursor: pointer; font-size: 0.92rem;
-}
 .form-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
 .form-note { font-size: 0.85rem; color: var(--muted); max-width: 48ch; }
-.form-link { display: none; font-weight: 600; color: var(--sea); }
+.form-link { display: none; font-weight: 700; color: var(--sea); }
 .form-link.show { display: inline; }
 
-/* Booking */
+/* Booking steps */
 .booking { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .step { padding: 24px; }
 .step .num {
   display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
-  background: var(--ink); color: var(--yellow); font-weight: 700; font-family: var(--font-display); margin-bottom: 12px;
+  background: var(--yellow); color: var(--ink); font-weight: 800; font-family: var(--font-display); margin-bottom: 12px;
 }
 .step h3 { font-size: 1.05rem; margin-bottom: 4px; }
 .step p { color: var(--muted); font-size: 0.93rem; }
-.bank { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
-.bank-label { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.bank { padding: 24px; display: flex; flex-direction: column; gap: 10px; background: var(--ink); color: #fff; border: 0; }
+.bank-label { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); font-weight: 600; }
 .bank-num {
   font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: 0.04em;
-  font-variant-numeric: tabular-nums; word-break: break-all;
+  font-variant-numeric: tabular-nums; word-break: break-all; color: var(--yellow);
 }
-.bank-name { color: var(--muted); }
+.bank-name { color: rgba(255, 255, 255, 0.8); }
 .copy-btn {
-  align-self: flex-start; font: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer;
-  background: var(--yellow); color: var(--ink); border: 0; border-radius: 12px; padding: 10px 16px; min-height: 44px;
+  align-self: flex-start; font: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+  background: var(--yellow); color: var(--ink); border: 0; border-radius: 999px; padding: 10px 16px; min-height: 44px;
 }
 .copy-btn:active { transform: scale(0.98); }
-.copy-msg { font-size: 0.85rem; color: var(--muted); min-height: 1.2em; }
+.copy-msg { font-size: 0.85rem; color: rgba(255, 255, 255, 0.75); min-height: 1.2em; }
 
-/* Contact strip */
-.contact {
-  margin-top: 56px; padding: 32px; border-radius: 28px; text-align: center;
-  background: linear-gradient(135deg, rgba(255, 216, 77, 0.55), rgba(255, 255, 255, 0.6));
+/* CTA banner */
+.cta-banner {
+  position: relative; overflow: hidden; border-radius: 28px; margin-top: 64px; padding: 48px 32px; text-align: center;
+  color: #fff; background: #1b1b1b;
 }
-.contact h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 800; }
-.contact p { color: var(--muted); margin: 8px auto 22px; max-width: 48ch; }
+.cta-banner > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cta-banner::after { content: ""; position: absolute; inset: 0; background: rgba(10, 10, 12, 0.6); }
+.cta-inner { position: relative; z-index: 1; }
+.cta-banner h2 { font-size: clamp(1.6rem, 3.8vw, 2.4rem); font-weight: 800; color: #fff; }
+.cta-banner p { color: rgba(255, 255, 255, 0.88); margin: 10px auto 22px; max-width: 48ch; }
 .cta-row.center { justify-content: center; }
-.footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 28px; }
-.footer a { font-weight: 600; text-decoration: none; }
 
-@media (max-width: 860px) {
-  .paket, .gallery { grid-template-columns: 1fr; }
-  .gallery .photo { aspect-ratio: 4 / 5; }
+.footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 36px; }
+.footer a { font-weight: 700; text-decoration: none; }
+
+@media (max-width: 900px) {
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .featured { grid-template-columns: 1fr; }
+  .featured-img { min-height: 240px; }
 }
 @media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; padding: 28px 22px; text-align: left; }
-  .hero-visual { order: -1; }
-  .badge { left: 10px; bottom: 10px; }
+  .hero { min-height: 480px; }
+  .hero-inner { padding: 28px 20px; }
+  .price-chip { right: 14px; top: 14px; }
   .price-card { grid-template-columns: 1fr; padding: 24px; }
   .booking, .form-grid { grid-template-columns: 1fr; }
   .map-wrap { grid-template-columns: 1fr; }
   .nav-links { display: none; }
+  .gallery { grid-template-columns: 1fr; }
+  .gallery .photo { aspect-ratio: 4 / 3; }
   .btn { width: 100%; }
-  .cta-row .btn { flex: 1 1 100%; }
+  .fleet-banner { aspect-ratio: 16 / 10; }
+  .featured-body { padding: 24px; }
+  .day ul { padding-left: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
@@ -323,7 +318,7 @@ section { margin-top: 56px; }
 </head>
 <body>
 <div class="wrap">
-  <header class="glass nav">
+  <header class="nav">
     <a class="brand" href="#top" aria-label="Driverbatamtour">
       <img src="logo.png" alt="Logo Driverbatamtour">
       <span class="name">driverbatamtour</span>
@@ -346,20 +341,17 @@ section { margin-top: 56px; }
   </header>
 
   <main id="top">
-    <div class="glass hero">
-      <div>
+    <div class="hero">
+      <img src="foto/hero.webp" alt="Poster Jom Holiday ke Batam bersama Driverbatamtour">
+      <div class="price-chip">Mulai dari <b>Rp 800.000</b> / hari</div>
+      <div class="hero-inner">
         <span class="eyebrow">Sewa mobil &amp; driver · Batam</span>
         <h1>Welcome to Batam! Jelajahi Batam <em>lebih nyaman</em>, aman, tanpa ribet.</h1>
         <p class="lead">Driver profesional dan ramah, siap standby 24 jam untuk keluarga, pasangan, dan rombongan dari Indonesia, Malaysia, maupun Singapura.</p>
         <div class="cta-row">
           <a class="btn btn-wa" href="https://wa.me/628136759556" target="_blank" rel="noopener">Chat WA <small>0813-6759-556</small></a>
+          <a class="btn btn-yellow" href="#pesan">Form pemesanan</a>
         </div>
-      </div>
-      <div class="hero-visual">
-        <div class="glass">
-          <img src="foto/hero.webp" alt="Poster Jom Holiday ke Batam bersama Driverbatamtour">
-        </div>
-        <div class="badge">Mulai dari <b>Rp 800.000</b> / hari</div>
       </div>
     </div>
 
@@ -374,29 +366,33 @@ section { margin-top: 56px; }
 
     <section id="armada" aria-labelledby="armada-title">
       <div class="section-head">
-        <h2 id="armada-title">Armada kami</h2>
-        <p>Pilih sesuai jumlah penumpang dan jenis perjalananmu.</p>
+        <div>
+          <h2 id="armada-title">Armada kami</h2>
+          <p>Pilih sesuai jumlah penumpang dan jenis perjalananmu.</p>
+        </div>
       </div>
-      <div class="glass fleet-photo">
+      <div class="fleet-banner">
         <img src="foto/armada.webp" alt="Armada Driver Batam Tour: Van Hi Ace, New Innova Zenix, New Avanza, New Xenia, New Xpander, New Rocky, dan New Agya" loading="lazy">
       </div>
       <div class="fleet">
-        <article class="glass car"><h3>New Agya</h3><p>Hatchback kuning</p><span class="seat">5 penumpang</span></article>
-<article class="glass car"><h3>New Avanza</h3><p>MPV putih</p><span class="seat">7 penumpang</span></article>
-<article class="glass car"><h3>New Xpander</h3><p>MPV hitam</p><span class="seat">7 penumpang</span></article>
-<article class="glass car"><h3>Van Hi Ace</h3><p>Van putih besar</p><span class="seat">12 penumpang</span></article>
-<article class="glass car"><h3>New Innova Zenix G bensin</h3><p>MPV silver</p><span class="seat">7 penumpang</span></article>
-<article class="glass car"><h3>New Innova Zenix G hybrid</h3><p>MPV silver</p><span class="seat">7 penumpang</span></article>
-<article class="glass car"><h3>New Innova Zenix V</h3><p>MPV silver</p><span class="seat">7 penumpang</span></article>
-<article class="glass car"><h3>New Innova Zenix Q Modelista</h3><p>MPV silver</p><span class="seat">7 penumpang</span></article>
-<article class="glass car"><h3>New Fortuner</h3><p>SUV besar</p><span class="seat">7 penumpang</span></article>
+        <article class="card car"><h3>New Agya</h3><p>Hatchback kuning</p><div class="car-meta"><span class="seat">5 penumpang</span><span class="car-price">Rp 800.000 <small>per hari</small></span></div></article>
+<article class="card car"><h3>New Avanza</h3><p>MPV putih</p><div class="car-meta"><span class="seat">7 penumpang</span><span class="car-price">Rp 800.000 <small>per hari</small></span></div></article>
+<article class="card car"><h3>New Xpander</h3><p>MPV hitam</p><div class="car-meta"><span class="seat">7 penumpang</span><span class="car-price">Rp 900.000 <small>per hari</small></span></div></article>
+<article class="card car"><h3>Van Hi Ace</h3><p>Van putih besar</p><div class="car-meta"><span class="seat">12 penumpang</span><span class="car-price">Rp 1.300.000 <small>per hari</small></span></div></article>
+<article class="card car"><h3>New Innova Zenix G bensin</h3><p>MPV silver</p><div class="car-meta"><span class="seat">7 penumpang</span><span class="car-price">Rp 1.200.000 <small>per hari</small></span></div></article>
+<article class="card car"><h3>New Innova Zenix G hybrid</h3><p>MPV silver</p><div class="car-meta"><span class="seat">7 penumpang</span><span class="car-price">Rp 1.400.000 <small>per hari</small></span></div></article>
+<article class="card car"><h3>New Innova Zenix V</h3><p>MPV silver</p><div class="car-meta"><span class="seat">7 penumpang</span><span class="car-price">Rp 1.400.000 <small>per hari</small></span></div></article>
+<article class="card car"><h3>New Innova Zenix Q Modelista</h3><p>MPV silver</p><div class="car-meta"><span class="seat">7 penumpang</span><span class="car-price">Rp 1.800.000 <small>per hari</small></span></div></article>
+<article class="card car"><h3>New Fortuner</h3><p>SUV besar</p><div class="car-meta"><span class="seat">7 penumpang</span><span class="car-price">Rp 2.300.000 <small>per hari</small></span></div></article>
       </div>
     </section>
 
     <section id="destinasi" aria-labelledby="dest-title">
       <div class="section-head">
-        <h2 id="dest-title">Destinasi wisata di Batam</h2>
-        <p>Tempat favorit yang sering kami antar. Tekan nama tempat untuk membuka Google Maps.</p>
+        <div>
+          <h2 id="dest-title">Destinasi wisata di Batam</h2>
+          <p>Tempat favorit yang sering kami antar. Tekan nama tempat untuk membuka Google Maps.</p>
+        </div>
       </div>
       <div class="dest-grid">
         <article class="glass dest"><div class="photo"><img src="foto/barelang.webp" alt="Rombongan tamu di depan Jembatan Barelang" loading="lazy"></div><div class="dest-body"><span class="tag">Ikon kota</span><h3>Jembatan Barelang</h3><p>Jembatan megah yang menjadi ikon Batam. Cocok untuk foto dan menikmati matahari terbenam.</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Jembatan+Barelang+Batam" target="_blank" rel="noopener">Buka di Google Maps →</a></div></article>
@@ -427,21 +423,28 @@ section { margin-top: 56px; }
     </section>
 
     <section id="paket" aria-labelledby="paket-title">
-      <div class="section-head">
-        <h2 id="paket-title">Paket 3 hari 2 malam</h2>
-        <p>Contoh rencana perjalanan. Bisa disesuaikan dengan keinginanmu.</p>
-      </div>
-      <div class="paket">
-        <article class="glass day"><h3><span class="pin">1</span>Hari 1</h3><ul><li>Penjemputan pelabuhan / bandara</li><li>Masjid Raya Batam &amp; Welcome to Batam</li><li>Shopping oleh-oleh Batam</li><li>Makan siang</li><li>Shopping Nagoya Hill</li><li>Makan malam &amp; check-in hotel</li></ul></article>
+      <div class="featured">
+        <div class="featured-img">
+          <img src="foto/gate.webp" alt="Tamu berfoto di gerbang khas Batam" loading="lazy">
+        </div>
+        <div class="featured-body">
+          <h3 id="paket-title">Paket 3 hari 2 malam</h3>
+          <p class="sub">Contoh rencana perjalanan. Bisa disesuaikan dengan keinginanmu.</p>
+          <div class="days">
+            <article class="glass day"><h3><span class="pin">1</span>Hari 1</h3><ul><li>Penjemputan pelabuhan / bandara</li><li>Masjid Raya Batam &amp; Welcome to Batam</li><li>Shopping oleh-oleh Batam</li><li>Makan siang</li><li>Shopping Nagoya Hill</li><li>Makan malam &amp; check-in hotel</li></ul></article>
 <article class="glass day"><h3><span class="pin">2</span>Hari 2</h3><ul><li>Sarapan di hotel</li><li>Puncak Beliung</li><li>Saung Budaya Batam</li><li>Masjid Sultan Batam</li><li>Makan siang di Jembatan 1</li><li>Massage</li><li>Mula Cafe</li><li>Makan malam &amp; kembali ke hotel</li></ul></article>
 <article class="glass day"><h3><span class="pin">3</span>Hari 3</h3><ul><li>Sarapan &amp; check out</li><li>Batam Zoo</li><li>Makan siang</li><li>Antar ke pelabuhan</li></ul></article>
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="kota" aria-labelledby="kota-title">
       <div class="section-head">
-        <h2 id="kota-title">Kota &amp; kawasan</h2>
-        <p>Dari pusat kota sampai pelabuhan, kami antar ke semua kawasan di Batam.</p>
+        <div>
+          <h2 id="kota-title">Kota &amp; kawasan</h2>
+          <p>Dari pusat kota sampai pelabuhan, kami antar ke semua kawasan di Batam.</p>
+        </div>
       </div>
       <div class="urban">
         <span class="chip">Batam Center</span>
@@ -455,16 +458,18 @@ section { margin-top: 56px; }
 
     <section id="peta" aria-labelledby="peta-title">
       <div class="section-head">
-        <h2 id="peta-title">Peta Batam</h2>
-        <p>Posisi kawasan dan destinasi secara garis besar.</p>
+        <div>
+          <h2 id="peta-title">Peta Batam</h2>
+          <p>Posisi kawasan dan destinasi secara garis besar.</p>
+        </div>
       </div>
-      <div class="glass map-wrap">
+      <div class="card map-wrap">
         <svg viewBox="0 0 600 380" role="img" aria-labelledby="map-title">
           <title id="map-title">Peta ilustrasi Batam</title>
           <rect x="0" y="0" width="600" height="380" rx="24" fill="#e6f6f8"/>
-          <path d="M70,210 C110,120 220,90 300,110 C380,130 470,100 540,150 C570,200 530,265 455,285 C380,305 300,275 230,305 C160,325 80,285 70,210 Z" fill="#fff8d6" stroke="#e0a200" stroke-width="2"/>
+          <path d="M70,210 C110,120 220,90 300,110 C380,130 470,100 540,150 C570,200 530,265 455,285 C380,305 300,275 230,305 C160,325 80,285 70,210 Z" fill="#fff8d6" stroke="#d99a00" stroke-width="2"/>
           <path d="M70,210 C50,260 120,330 230,320" fill="none" stroke="#0f7c8a" stroke-width="2" stroke-dasharray="6 6" opacity="0.5"/>
-          <g font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#1b1b1b">
+          <g font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#17181c">
             <circle cx="110" cy="265" r="7" fill="#ffc20e" stroke="#fff" stroke-width="2"/>
             <text x="122" y="268">Barelang</text>
             <circle cx="262" cy="200" r="7" fill="#0f7c8a" stroke="#fff" stroke-width="2"/>
@@ -482,7 +487,7 @@ section { margin-top: 56px; }
             <circle cx="500" cy="140" r="6" fill="#ffc20e" stroke="#fff" stroke-width="2"/>
             <text x="440" y="128">Puncak Beliung</text>
           </g>
-          <text x="20" y="28" font-family="Poppins, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#1b1b1b">N ↑</text>
+          <text x="20" y="28" font-family="Poppins, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#17181c">N ↑</text>
         </svg>
         <div>
           <ul class="legend">
@@ -496,8 +501,10 @@ section { margin-top: 56px; }
 
     <section id="galeri" aria-labelledby="galeri-title">
       <div class="section-head">
-        <h2 id="galeri-title">Momen tamu kami</h2>
-        <p>Beberapa perjalanan bersama tamu kami di Batam.</p>
+        <div>
+          <h2 id="galeri-title">Momen tamu kami</h2>
+          <p>Beberapa perjalanan bersama tamu kami di Batam.</p>
+        </div>
       </div>
       <div class="gallery">
         <div class="photo tall"><img src="foto/rooftop.webp" alt="Tamu berfoto di depan tulisan Welcome to Batam" loading="lazy"></div>
@@ -508,10 +515,12 @@ section { margin-top: 56px; }
 
     <section id="harga" aria-labelledby="harga-title">
       <div class="section-head">
-        <h2 id="harga-title">Harga sewa mobil dan driver Batam</h2>
-        <p>Harga mobil beserta driver, per hari.</p>
+        <div>
+          <h2 id="harga-title">Harga sewa mobil dan driver Batam</h2>
+          <p>Harga mobil beserta driver, per hari.</p>
+        </div>
       </div>
-      <div class="glass price-card">
+      <div class="card price-card">
         <div>
           <h3>Sewa mobil &amp; driver</h3>
           <ul><li>Driver profesional dan ramah</li>
@@ -536,8 +545,10 @@ section { margin-top: 56px; }
 
     <section id="faq" aria-labelledby="faq-title">
       <div class="section-head">
-        <h2 id="faq-title">Pertanyaan yang sering ditanyakan</h2>
-        <p>Jawaban singkat untuk hal yang paling sering ditanyakan.</p>
+        <div>
+          <h2 id="faq-title">Pertanyaan yang sering ditanyakan</h2>
+          <p>Jawaban singkat untuk hal yang paling sering ditanyakan.</p>
+        </div>
       </div>
       <div class="faq">
         <details class="glass faq-item"><summary>Berapa harga sewa mobil dan driver di Batam?</summary><p>Mulai dari Rp 800.000 per hari untuk New Agya dan New Avanza, sudah termasuk driver. Harga naik sesuai jenis mobil, sampai Rp 2.300.000 per hari untuk New Fortuner.</p></details>
@@ -549,10 +560,12 @@ section { margin-top: 56px; }
 
     <section id="pesan" aria-labelledby="pesan-title">
       <div class="section-head">
-        <h2 id="pesan-title">Form pemesanan</h2>
-        <p>Isi data perjalananmu. Pesan akan dibuka di WhatsApp dengan isian sudah terisi, tinggal kirim.</p>
+        <div>
+          <h2 id="pesan-title">Form pemesanan</h2>
+          <p>Isi data perjalananmu. Pesan akan dibuka di WhatsApp dengan isian sudah terisi, tinggal kirim.</p>
+        </div>
       </div>
-      <form class="glass form-card" id="bookForm">
+      <form class="card form-card" id="bookForm">
         <div class="form-grid">
           <div class="field">
             <label for="bk-nama">Nama</label>
@@ -612,28 +625,30 @@ section { margin-top: 56px; }
 
     <section id="booking" aria-labelledby="booking-title">
       <div class="section-head">
-        <h2 id="booking-title">Cara booking &amp; pembayaran</h2>
-        <p>Dua cara mudah untuk memesan dan membayar.</p>
+        <div>
+          <h2 id="booking-title">Cara booking &amp; pembayaran</h2>
+          <p>Dua cara mudah untuk memesan dan membayar.</p>
+        </div>
       </div>
       <div class="booking">
-        <div class="glass step">
+        <div class="card step">
           <span class="num">1</span>
           <h3>Hubungi kami lewat WA</h3>
           <p>Kirim tanggal, jumlah orang, dan tujuan perjalananmu melalui salah satu nomor WhatsApp di atas.</p>
         </div>
-        <div class="glass step">
+        <div class="card step">
           <span class="num">2</span>
           <h3>Konfirmasi jadwal</h3>
           <p>Kami konfirmasi ketersediaan mobil dan driver, lalu harga final untuk perjalananmu.</p>
         </div>
-        <div class="glass bank">
+        <div class="card bank">
           <span class="bank-label">Transfer bank</span>
           <span class="bank-num" id="rek">0613150690</span>
           <span class="bank-name">a.n. Amy Natriandy Adha</span>
           <button class="copy-btn" type="button" id="copyBtn">Salin nomor rekening</button>
           <span class="copy-msg" id="copyMsg" role="status" aria-live="polite"></span>
         </div>
-        <div class="glass step">
+        <div class="card step">
           <span class="num">3</span>
           <h3>Bayar &amp; siap berangkat</h3>
           <p>Setelah pembayaran terkonfirmasi, driver siap standby sesuai jadwalmu.</p>
@@ -641,11 +656,14 @@ section { margin-top: 56px; }
       </div>
     </section>
 
-    <div class="contact">
-      <h2>Biarkan kami yang antar!</h2>
-      <p>Batam lebih seru kalau perjalananmu nyaman. Hubungi kami sekarang.</p>
-      <div class="cta-row center">
-        <a class="btn btn-wa" href="https://wa.me/628136759556" target="_blank" rel="noopener">Chat WA · 0813-6759-556</a>
+    <div class="cta-banner">
+      <img src="foto/boat.webp" alt="" loading="lazy">
+      <div class="cta-inner">
+        <h2>Biarkan kami yang antar!</h2>
+        <p>Batam lebih seru kalau perjalananmu nyaman. Hubungi kami sekarang.</p>
+        <div class="cta-row center">
+          <a class="btn btn-wa" href="https://wa.me/628136759556" target="_blank" rel="noopener">Chat WA · 0813-6759-556</a>
+        </div>
       </div>
     </div>
 
@@ -665,8 +683,6 @@ section { margin-top: 56px; }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     function v(id) { return document.getElementById(id).value.trim(); }
-    var checked = form.querySelector('input[name="wa"]:checked');
-    var to = checked ? checked.value : "628136759556";
     var lines = [
       labels.intro,
       "",
@@ -681,7 +697,7 @@ section { margin-top: 56px; }
     ];
     var ket = v("bk-ket");
     if (ket) lines.push(labels.notes + ": " + ket);
-    var url = "https://wa.me/" + to + "?text=" + encodeURIComponent(lines.join("\n"));
+    var url = "https://wa.me/628136759556?text=" + encodeURIComponent(lines.join("\n"));
     waLink.href = url;
     waLink.classList.add("show");
     try { waLink.click(); } catch (err) {}
